@@ -1,0 +1,26 @@
+name: quality-bar
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install g++
+        run: sudo apt-get update && sudo apt-get install -y g++
+      - name: Install python deps
+        run: pip install -r requirements.txt
+      - name: Unit tests
+        run: python -m pytest tests -q
+      - name: Quality bar (fast, include TLE bait)
+        run: python tools/quality_bar.py --fast
+        env:
+          TIME_LIMIT_CPP: "2.0"
+          TIME_LIMIT_PY: "4.0"
