@@ -28,6 +28,8 @@ Each problem’s checker **recomputes** the verdict. Unique-answer problems are 
 - pytest
 - GitHub Actions
 
+CI YAML lives in `ci/quality-bar.yml`. Copy it to `.github/workflows/` after `gh auth refresh -s workflow` if you want Actions on GitHub (the publish token here could not push workflow files).
+
 ## Problems
 
 | | Title | Core idea | Checker |
